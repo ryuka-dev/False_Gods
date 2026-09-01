@@ -80,6 +80,18 @@ rather than replaces.
 
 [font=Arial Black][color=DarkOrange][size=5][b]Changelog[/b][/size][/color][/font]
 
+[color=RoyalBlue][b]0.4.2[/b][/color]
+
+[list]
+[*][b]Updated for SULFUR 0.19 (Dungeons & Magic).[/b] The game reworked how a room carries the points it spawns[/*]
+[/list]
+  things at, and the mod builds its arena as a room, so it had to follow. Nothing about the fight, the arena,
+  the way in and out, the loot or the co-op behaviour changed.
+[list]
+[*]Verified in game on 0.19.3: the arena builds, its navigation links connect, the boss fight runs to the end,[/*]
+[/list]
+  and ordinary cave levels generate and populate exactly as they did before.
+
 [color=RoyalBlue][b]0.4.1[/b][/color]
 
 [list]

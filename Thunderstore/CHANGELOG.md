@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2
+
+- **Updated for SULFUR 0.19 (Dungeons & Magic).** The game reworked how a room carries the points it spawns
+  things at, and the mod builds its arena as a room, so it had to follow. Nothing about the fight, the arena,
+  the way in and out, the loot or the co-op behaviour changed.
+- Verified in game on 0.19.3: the arena builds, its navigation links connect, the boss fight runs to the end,
+  and ordinary cave levels generate and populate exactly as they did before.
+
 ## 0.4.1
 
 - **Fixed a large frame-rate loss.** The mod was searching the entire level for two things it needed, on every
