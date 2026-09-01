@@ -189,8 +189,8 @@ namespace FalseGods.Integration.Sulfur.Arena
             room.triggerSpawners = None(room.triggerSpawners);
             room.endlessModeSpawnPoints = None(room.endlessModeSpawnPoints);
             room.nodeLinks = None(room.nodeLinks);
-            room.bakedNPCSpawns = None(room.bakedNPCSpawns);
-            room.bakedEventSpawners = None(room.bakedEventSpawners);
+            // Game 0.19 dropped the baked spawn snapshots (NPCSpawn.Data[] / EventSpawner.Data[]); the accessors
+            // now hand back the component arrays emptied above, and bakedNavMeshLinks is the last baked list left.
             room.bakedNavMeshLinks = None(room.bakedNavMeshLinks);
             room.navMeshAnchors = new List<Transform>();
         }
