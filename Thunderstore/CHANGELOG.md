@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3
+
+- **Fixed: the boss's explosive barrels did not explode.** Since SULFUR 0.19.9 the game starts an explosion a
+  little differently, and 0.4.2 had been built before that change, so its barrels failed at the moment they were
+  meant to go off. This release is rebuilt for SULFUR 1.0.2 and the barrels explode again, with the same blast and
+  damage as before.
+- Nothing else changed. Built and checked on SULFUR 1.0.2, in single-player and in SULFUR Together co-op.
+
 ## 0.4.2
 
 - **Updated for SULFUR 0.19 (Dungeons & Magic).** The game reworked how a room carries the points it spawns
