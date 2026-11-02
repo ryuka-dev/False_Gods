@@ -1,0 +1,38 @@
+{
+  // Re-runnable in-game check that a thrown explosive barrel really goes off (game 1.0.2 compatibility).
+  // Run with mcp-sulfur: run_scenario path=tests/scenarios/barrel-explosion.json profile=BossMod
+  "name": "barrel-explosion",
+  "mod": "ryuka.sulfur.false_gods",
+  "description": "The barrel blast goes through ExplosionManager.QueueExplosion, whose signature grew optional parameters in game 0.19.9 and 1.0.2; a DLL built against an older game throws MissingMethodException at that call and the barrel never explodes. Route: Act_01_Caves level 6 (seed 12345) holds the vanilla cave boss; the developer panel's Kill all units kills it, the portal that opens in its room (seed-fixed position) loads the arena, walking toward the boss starts the encounter, and the player is parked beside crate source #1 so barrels land among the carriers. Explosive barrels are random (1% of produced crates at full boss health), so the 240 s wait is a probability, not a guarantee: one run on 2026-11-02 saw the first barrel land after 62 s and six in about five minutes. A failing 'barrel landed' assertion alone means no barrel was rolled; 'would not go off' or an exception is the real failure. That the blast also damaged something is not visible in the log: check it with units (carriers near the landing point below 100 hp) or inspect ExplosionManager.Instance._ownerCache (one Breakable owner per processed blast).",
+  "setup": { "slot": 3, "chapter": "Act_01_Caves", "seed": 12345, "godMode": true, "instances": ["host"] },
+  "steps": [
+    { "label": "cave boss level", "do": "call", "instance": "host", "method": "level",
+      "args": { "action": "goto", "chapter": "Act_01_Caves", "level": 6, "seed": 12345 } },
+    { "label": "open developer panel menu", "do": "call", "instance": "host", "method": "input",
+      "args": { "actions": [ { "key": "F3", "op": "press" }, { "waitMs": 800 }, { "key": "Tab", "op": "press" }, { "waitMs": 800 } ], "allowBackground": true } },
+    { "label": "kill all units (the cave boss)", "do": "call", "instance": "host", "method": "ui_click",
+      "args": { "path": "DevTools/Canvas/Panel/KillAllButton" } },
+    { "label": "close developer panel", "do": "call", "instance": "host", "method": "input",
+      "args": { "actions": [ { "key": "Tab", "op": "press" }, { "waitMs": 300 }, { "key": "F3", "op": "press" }, { "waitMs": 2500 } ], "allowBackground": true } },
+    { "label": "walk into the portal", "do": "call", "instance": "host", "method": "teleport",
+      "args": { "position": [61.54, -7.5, -54.72] } },
+    { "do": "wait", "seconds": 20 },
+    { "label": "press to continue", "do": "call", "instance": "host", "method": "input",
+      "args": { "actions": [ { "key": "Space", "op": "press" }, { "waitMs": 4000 }, { "key": "Space", "op": "press" }, { "waitMs": 4000 }, { "key": "Space", "op": "press" }, { "waitMs": 4000 } ], "allowBackground": true } },
+    { "label": "start the encounter", "do": "call", "instance": "host", "method": "teleport",
+      "args": { "position": [0, 0.5, 0] } },
+    { "do": "wait", "seconds": 5 },
+    { "label": "stand by crate source #1", "do": "call", "instance": "host", "method": "teleport",
+      "args": { "position": [-23.5, 0.5, 17] } },
+    { "do": "wait", "seconds": 240 },
+    { "do": "screenshot", "instance": "host" }
+  ],
+  "assertions": [
+    { "name": "plugin started", "instance": "host", "scope": "startup", "pattern": "False Gods [0-9.]+ loaded", "op": ">=", "value": 1 },
+    { "name": "cave boss killed, portal opened", "instance": "host", "scope": "steps", "pattern": "\\[cave-door\\] the cave boss is dead", "op": ">=", "value": 1 },
+    { "name": "encounter started", "instance": "host", "scope": "steps", "pattern": "Encounter encounter:\\d+ started", "op": ">=", "value": 1 },
+    { "name": "an explosive barrel landed (probabilistic)", "instance": "host", "scope": "steps", "pattern": "\\[crate\\] a barrel landed", "op": ">=", "value": 1 },
+    { "name": "no barrel failed to go off", "instance": "host", "scope": "steps", "pattern": "\\[crate\\] a barrel would not go off", "op": "==", "value": 0 },
+    { "name": "no missing member", "instance": "host", "scope": "steps", "pattern": "MissingMethodException|MissingFieldException|TypeLoadException", "op": "==", "value": 0 }
+  ]
+}
