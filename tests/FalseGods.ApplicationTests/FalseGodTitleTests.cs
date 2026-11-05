@@ -18,10 +18,10 @@ namespace FalseGods.ApplicationTests
         /// <summary>The interpunct as most scripts set it: spaced.</summary>
         private const string SpacedInterpunct = " \u00B7 ";
 
-        /// <summary>The languages SULFUR v0.18.5 ships, by the code its localisation layer reports.</summary>
+        /// <summary>The languages SULFUR 1.0 ships, by the code its localisation layer reports.</summary>
         private static readonly string[] ShippedLanguageCodes =
         {
-            "en", "sv", "fr", "it", "de", "es", "pt", "ru", "pl", "ja", "ko", "zh-CN", "tr", "ar",
+            "en", "sv", "fr", "it", "de", "es", "pt", "ru", "pl", "ja", "ko", "zh-CN", "tr", "zh-TW", "ar",
         };
 
         [Theory]
@@ -37,6 +37,7 @@ namespace FalseGods.ApplicationTests
         [InlineData("ja", "\u507D\u795E", "\u30FB")]                                          // gishin, middle dot
         [InlineData("ko", "\uAC70\uC9D3 \uC2E0", SpacedInterpunct)]                           // geojit sin
         [InlineData("zh-CN", "\u4F2A\u795E", "\u00B7")]                                       // weishen, interpunct
+        [InlineData("zh-TW", "\u507D\u795E", "\u00B7")]                                       // weishen, traditional
         [InlineData("tr", "Sahte Tanr\u0131", SpacedInterpunct)]                              // Sahte Tanri
         [InlineData("ar", "\u0625\u0644\u0647 \u0632\u0627\u0626\u0641", SpacedInterpunct)]   // ilah za'if
         public void Each_shipped_language_says_it_its_own_way(string code, string word, string joiner)
@@ -76,7 +77,7 @@ namespace FalseGods.ApplicationTests
 
         [Theory]
         [InlineData("zh")]      // the language with no region at all
-        [InlineData("zh-TW")]   // a region this table does not carry
+        [InlineData("zh-HK")]   // a region this table does not carry
         [InlineData("zh-Hans")] // a script subtag rather than a region
         public void A_region_we_do_not_carry_still_gets_its_language(string code)
         {

@@ -20,7 +20,7 @@ namespace FalseGods.Application.Presentation
     /// table with no dependency on any localisation library, and why it can be unit-tested without a game.</para>
     /// <para><b>Keyed by language code, not by language name.</b> Codes are what the game's own settings carry
     /// through to the localisation layer, they are short, and they do not move when a display name is reworded. The
-    /// fourteen entries below are exactly the languages SULFUR v0.18.5 ships (measured off its I2 source); anything
+    /// fifteen entries below are exactly the languages SULFUR 1.0 ships (measured off its I2 source); anything
     /// else falls back, first to the language without its region and then to English, so an unknown language shows
     /// a readable name rather than nothing.</para>
     /// <para><b>Right-to-left is an ordering question, and it is asked here.</b> See <see cref="Compose"/>.</para>
@@ -40,7 +40,7 @@ namespace FalseGods.Application.Presentation
         private static readonly FalseGodTitle Fallback = new FalseGodTitle("False God", SpacedInterpunct);
 
         /// <summary>
-        /// The fourteen languages SULFUR ships, by the code its localisation layer reports.
+        /// The fifteen languages SULFUR ships, by the code its localisation layer reports.
         /// </summary>
         /// <remarks>
         /// Each entry is a translation of the concept, not of the English words: Russian and Japanese both have a
@@ -62,6 +62,7 @@ namespace FalseGods.Application.Presentation
                 ["ko"] = new FalseGodTitle("거짓 신", SpacedInterpunct),
                 ["zh-CN"] = new FalseGodTitle("伪神", ChineseInterpunct),
                 ["tr"] = new FalseGodTitle("Sahte Tanrı", SpacedInterpunct),
+                ["zh-TW"] = new FalseGodTitle("偽神", ChineseInterpunct),
                 ["ar"] = new FalseGodTitle("إله زائف", SpacedInterpunct),
             };
 
@@ -93,7 +94,7 @@ namespace FalseGods.Application.Presentation
                 return exact;
             }
 
-            // Match on the language alone when the region does not line up. "zh-TW" is not a language this table
+            // Match on the language alone when the region does not line up. "zh-HK" is not a language this table
             // has, but it is far closer to the entry filed under "zh-CN" than to English, and a code carrying a
             // region we do not know is the likeliest shape of a language we have not been asked for yet.
             var wanted = LanguageOf(languageCode!);

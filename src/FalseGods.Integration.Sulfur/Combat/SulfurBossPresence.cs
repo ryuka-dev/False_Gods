@@ -239,7 +239,11 @@ namespace FalseGods.Integration.Sulfur.Combat
                     return;
                 }
 
-                var title = FalseGodTitle.For(LocalizationManager.CurrentLanguageCode);
+                // The Traditional Chinese font set is its own I2 source, coded "zh". At startup it comes before the
+                // main source and wins the code lookup; after an in-game change it comes after it and the code is
+                // "zh-TW". Same language, so use one code.
+                var languageCode = LocalizationManager.CurrentLanguageCode;
+                var title = FalseGodTitle.For(languageCode == "zh" ? "zh-TW" : languageCode);
                 label.text = FalseGodTitle.Compose(
                     LocalizationManager.FixRTL_IfNeeded(title.Word),
                     title.Joiner,
