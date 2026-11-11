@@ -30,5 +30,31 @@ namespace FalseGods.Integration.Sulfur.Simulation
             playerIndex = -1;
             return false;
         }
+
+        /// <summary>
+        /// The game unit of the player a boss participant id names on this machine — any player in the roster,
+        /// local or not — or false when no such player is present. Handed out as <see cref="object"/> because it
+        /// is only ever passed on to a session layer that knows what to do with it.
+        /// </summary>
+        public bool TryGetParticipantUnit(int participantIndex, out object playerUnit)
+        {
+            var gameManager = StaticInstance<GameManager>.Instance;
+            var players = gameManager != null ? gameManager.Players : null;
+            if (players != null)
+            {
+                for (var i = 0; i < players.Count; i++)
+                {
+                    var player = players[i];
+                    if (player != null && player.playerIndex == participantIndex && player.playerUnit != null)
+                    {
+                        playerUnit = player.playerUnit;
+                        return true;
+                    }
+                }
+            }
+
+            playerUnit = null!;
+            return false;
+        }
     }
 }

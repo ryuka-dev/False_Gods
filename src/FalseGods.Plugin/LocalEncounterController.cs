@@ -1826,7 +1826,8 @@ namespace FalseGods.Plugin
             for (var i = 0; i < requests.Count; i++)
             {
                 var request = requests[i];
-                if (_hostIntegration.Players.TryGetRemotePeer(request.Target.Value, out var peer))
+                if (_localPlayer.TryGetParticipantUnit(request.Target.Value, out var playerUnit)
+                    && _hostIntegration.Players.TryGetRemotePeer(playerUnit, out var peer))
                 {
                     _hostSender?.SendBossHitPlayer(new BossHitPlayer(_encounter, request.Amount), peer);
                 }

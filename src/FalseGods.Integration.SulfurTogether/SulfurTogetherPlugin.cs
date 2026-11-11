@@ -128,7 +128,7 @@ namespace FalseGods.Integration.SulfurTogether
                     new StMultiplayerSession(peers),
                     channel,
                     new StPlayerRoster(peers),
-                    new StParticipantPeerMap(peers),
+                    new StParticipantPeerMap(peers, _log),
                     new StSpawnOwnership(_log),
                     new StPlayerLifeQuery(_log),
                     new StDestructibleOwnership(_log));

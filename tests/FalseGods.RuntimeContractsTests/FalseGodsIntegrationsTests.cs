@@ -226,7 +226,7 @@ namespace FalseGods.RuntimeContractsTests
 
         private sealed class FakeParticipantPeerMap : IParticipantPeerMap
         {
-            public bool TryGetRemotePeer(int participantIndex, out SessionPeerId peer)
+            public bool TryGetRemotePeer(object playerUnit, out SessionPeerId peer)
             {
                 peer = default;
                 return false;
