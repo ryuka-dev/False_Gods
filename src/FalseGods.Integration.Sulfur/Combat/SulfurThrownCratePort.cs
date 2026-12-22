@@ -496,8 +496,10 @@ namespace FalseGods.Integration.Sulfur.Combat
             try
             {
                 var at = unit.mainCollider != null ? unit.mainCollider.bounds.center : unit.transform.position;
+                // The blast is the boss's attack, so it must reach players. The game turns canHitPlayer off only for
+                // a player's own summon (the cryo snake), which should not hurt whoever called it.
                 StaticInstance<ExplosionManager>.Instance.QueueExplosion(
-                    BarrelExplosion, at, Vector3.zero, Vector3.up, BarrelDamage, 1f, unit);
+                    BarrelExplosion, at, Vector3.zero, Vector3.up, BarrelDamage, 1f, unit, canHitPlayer: true);
                 Exploded?.Invoke(ToPoint(at), ShotOutOfTheAir(unit));
             }
             catch (Exception exception)
