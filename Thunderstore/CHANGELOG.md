@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.4
+
+- **Fixed: the boss's explosive barrels did not explode on SULFUR 1.1.1.** The game changed how an explosion is started, and 0.4.3 was built before that. This version is built for 1.1.1, so the barrels go off again and do the same damage as before.
+- Fixed: in Traditional Chinese, part of the boss's title was shown in Simplified Chinese.
+- Played from the cave portal to the boss's death on SULFUR 1.1.1, in co-op with SULFUR Together 1.14.0.
+
 ## 0.4.3
 
 - **Fixed: the boss's explosive barrels did not explode.** Since SULFUR 0.19.9 the game starts an explosion a
